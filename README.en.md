@@ -37,3 +37,7 @@ The stock update path depends on serial communication with the MICOM. A working 
 Detailed notes in Korean cover [architecture](docs/architecture.md), [signals](docs/signals.md), [timing and memory](docs/experiments.md), [boot and recovery](docs/recovery.md), and [column definitions](data/README.md).
 
 Please share only anonymized observations in [issues](https://github.com/reikop/veloster-n-micom/issues). Keep firmware, device identifiers, VINs, raw logs and location data private. This repository distributes aggregate findings and an offline lookup tool.
+
+## License
+
+© 2026 reikop. Free for personal research and your own car. Selling, business use and redistribution are not permitted. See the [license](LICENSE) for the full terms. The manufacturer's firmware belongs to its owner and is not included here.
