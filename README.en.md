@@ -4,26 +4,24 @@
 
 This independent study traces how the head unit's microcontroller (MICOM) receives CAN messages and forwards selected data to Android. It combines static analysis, a short idle capture from the stock head unit, and host-side experiments.
 
-**Two open questions** concern `0x3F0` (a possible e-LSD torque signal) and `0x555` (a possible low-side fuel pressure signal). Neither appears in the receive table or the direct C7 mapping studied here. The physical presence of either message on the CAN segment at this head unit remains unknown. See the [signal notes and independent references](docs/signals.md).
+**Two open questions** concern `0x3F0` (a possible e-LSD torque signal) and `0x555` (a possible low-side fuel pressure signal). Neither appears in the receive list or the direct C7 mapping studied here. The physical presence of either message on the CAN segment at this head unit remains unknown. See the [signal notes and independent references](docs/signals.md).
 
 ## Data and scope
 
 | Table | What it contains |
 |---|---|
-| [receive.csv](data/receive.csv) | 195 controller registrations for 188 distinct IDs. Controller 2 has 135 registered IDs. Of these, 119 map directly to periodic C7 records, 14 enter transport processing and two feed change events. |
-| [c7.csv](data/c7.csv) | Android-side counts for all 120 C7 tags. A separate buffer accounts for tag `0x3B`. The 10.027-second idle capture contains 691 transfer frames and 15,669 records. Repeated values can occur within a single group. |
 | [simulation.csv](data/simulation.csv) | 55 matched scenarios for two experimental queue designs. Each row covers ten seconds. Time columns ending in `_us` use microseconds. Each arrival was submitted, dropped or still pending when the run ended. |
+
+The firmware registers 195 receive entries for 188 distinct IDs. Of the 135 on controller 2, 119 map directly to periodic C7 records, 14 enter transport processing and two feed change events. The idle capture contains 691 transfer frames and 15,669 records over 10.027 seconds. The full receive and delivery tables are not published.
 
 The observed unit ran V141.250902. Static analysis used the V141.260114 download. Both show MICOM version 293.230109. The installed flash contents have not been compared byte for byte.
 
-## Offline lookup
+## Check the table
 
-Python 3.9 or later, standard library only. Both identifiers are hexadecimal. The checker validates the tables and accounting relationships.
+Python 3.9 or later, standard library only. The checker validates the simulation table's accounting relationships.
 
 ```sh
-python3 tools/lookup.py --can 0x316
-python3 tools/lookup.py --c7 0x20
-python3 tools/lookup.py --check
+python3 tools/check.py
 ```
 
 ## Results and limits
@@ -36,7 +34,7 @@ The stock update path depends on serial communication with the MICOM. A working 
 
 Detailed notes in Korean cover [architecture](docs/architecture.md), [signals](docs/signals.md), [timing and memory](docs/experiments.md), [boot and recovery](docs/recovery.md), and [column definitions](data/README.md).
 
-Please share only anonymized observations in [issues](https://github.com/reikop/veloster-n-micom/issues). Keep firmware, device identifiers, VINs, raw logs and location data private. This repository distributes aggregate findings and an offline lookup tool.
+Please share only anonymized observations in [issues](https://github.com/reikop/veloster-n-micom/issues). Keep firmware, device identifiers, VINs, raw logs and location data private. This repository distributes findings and simulation results.
 
 ## License
 

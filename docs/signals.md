@@ -1,4 +1,4 @@
-[처음으로](../README.md) · [C7 전달표](../data/c7.csv) · [통신 경로](architecture.md)
+[처음으로](../README.md) · [통신 경로](architecture.md)
 
 # 어떤 데이터를 더 볼 수 있을까?
 
